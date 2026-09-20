@@ -1,103 +1,85 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, CloudSun, Sparkles, WifiOff } from "lucide-react";
+import { PilotMark } from "@/components/common/pilot-mark";
+import { Button } from "@/components/ui/button";
 
-export default function Home() {
+const HIGHLIGHTS = [
+  {
+    icon: Sparkles,
+    title: "Sized to your trip",
+    body: "7 days in Tokyo is not 7 days in Reykjavik. Quantities and gear adapt.",
+  },
+  {
+    icon: CloudSun,
+    title: "Real weather",
+    body: "Live forecasts when we have them, honest seasonal estimates when we don't.",
+  },
+  {
+    icon: WifiOff,
+    title: "Works offline",
+    body: "Your list lives on your device. Airplane mode is fine.",
+  },
+];
+
+export default function LandingPage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-10 pt-safe">
+      {/* Hero */}
+      <section className="flex flex-1 flex-col justify-center py-12">
+        <PilotMark size={64} className="animate-float" />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        <h1 className="mt-7 text-[2.6rem] font-bold leading-[1.05] tracking-tight text-white">
+          Pack right.
+          <br />
+          <span className="bg-gradient-to-r from-accent-400 to-flight-400 bg-clip-text text-transparent">
+            Forget nothing.
+          </span>
+        </h1>
+
+        <p className="mt-5 text-[15px] leading-relaxed text-white/60">
+          Answer five questions. Get a packing list built around your
+          destination, your dates, and the weather you&apos;ll actually meet.
+        </p>
+
+        <div className="mt-9 flex flex-col gap-3">
+          <Link href="/trip/setup" className="w-full">
+            <Button size="lg" fullWidth>
+              Start packing
+              <ArrowRight size={18} />
+            </Button>
+          </Link>
+
+          <Link href="/home" className="w-full">
+            <Button variant="secondary" size="lg" fullWidth>
+              I already have trips
+            </Button>
+          </Link>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+
+        <p className="mt-4 text-center text-xs text-white/35">
+          No account needed. Sign in only when you want to sync.
+        </p>
+      </section>
+
+      {/* Value props */}
+      <section className="flex flex-col gap-3">
+        {HIGHLIGHTS.map(({ icon: Icon, title, body }) => (
+          <div
+            key={title}
+            className="glass flex items-start gap-3.5 rounded-3xl p-4"
+          >
+            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-white/8">
+              <Icon size={17} className="text-accent-400" />
+            </span>
+            <div>
+              <h2 className="text-sm font-semibold text-white">{title}</h2>
+              <p className="mt-0.5 text-xs leading-relaxed text-white/50">
+                {body}
+              </p>
+            </div>
+          </div>
+        ))}
+      </section>
+    </main>
   );
 }
