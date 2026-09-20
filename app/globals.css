@@ -83,6 +83,11 @@ body {
   height: 100%;
 }
 
+/* Make native form controls (date pickers especially) render dark. */
+html {
+  color-scheme: dark;
+}
+
 body {
   background-color: var(--color-ink-1000);
   color: #f4f6fb;
