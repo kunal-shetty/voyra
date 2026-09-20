@@ -94,6 +94,11 @@ function classifyClimate(
   return "hot";
 }
 
+/** yyyy-mm-dd in UTC, used for the representative seasonal day. */
+function toISODateUTC(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
 /** Day-of-year, 1..366, in UTC (stable regardless of server timezone). */
 function dayOfYear(date: Date): number {
   const start = Date.UTC(date.getUTCFullYear(), 0, 0);
@@ -271,7 +276,16 @@ function seasonalSummary(
     // Defensive: caller validates dates, but never emit NaN temperatures.
     start.setTime(Date.now());
   }
-  const estimate = seasonalEstimate(place.latitude, start);
+
+  // Sample the middle of the trip rather than the first day: for a two-week
+  // trip straddling a season boundary, the midpoint is far more representative.
+  const end = new Date(`${endDate}T00:00:00Z`);
+  const midpoint = new Date(start);
+  if (!Number.isNaN(end.getTime()) && end > start) {
+    midpoint.setTime(start.getTime() + (end.getTime() - start.getTime()) / 2);
+  }
+
+  const estimate = seasonalEstimate(place.latitude, midpoint);
 
   const rainyMonths = estimate.high < 12 ? "snow" : "rain";
   const rainy = Math.abs(place.latitude) > 5 && estimate.high < 26;
@@ -291,7 +305,7 @@ function seasonalSummary(
     rainy,
     days: [
       {
-        date: startDate,
+        date: toISODateUTC(midpoint),
         tempMax: round(estimate.high),
         tempMin: round(estimate.low),
         precipitationChance: rainy ? 45 : 15,
