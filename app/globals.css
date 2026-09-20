@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   PackPilot design tokens
+   Tailwind v4 is CSS-first: anything declared here automatically
+   generates utilities (bg-ink-900, text-accent-500, rounded-4xl...).
+   --------------------------------------------------------------- */
+@theme {
+  /* Deep "night flight" surfaces, darkest -> lightest */
+  --color-ink-1000: #04060d;
+  --color-ink-950: #06090f;
+  --color-ink-900: #0a0e1a;
+  --color-ink-800: #101627;
+  --color-ink-700: #1a2237;
+  --color-ink-600: #263049;
+  --color-ink-500: #3a4664;
+
+  /* Primary accent: warm coral, the "travel" signal colour */
+  --color-accent-300: #ffc0ad;
+  --color-accent-400: #ff9a7b;
+  --color-accent-500: #ff6b5a;
+  --color-accent-600: #e8493a;
+  --color-accent-700: #c43326;
+
+  /* Secondary accent: flight-map blue */
+  --color-flight-300: #9cc6ff;
+  --color-flight-400: #5ea9ff;
+  --color-flight-500: #3d8bfd;
+  --color-flight-600: #2b6fd6;
+
+  /* Semantic */
+  --color-mint-400: #43e0b0;
+  --color-mint-500: #1fc894;
+  --color-amber-400: #ffc247;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.2s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes pulse-ring {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.2;
+      transform: scale(1.06);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------
+   Base
+   --------------------------------------------------------------- */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-ink-1000);
+  color: #f4f6fb;
+  font-family: var(--font-sans);
+  /* Two soft light sources so the dark theme never looks flat */
+  background-image:
+    radial-gradient(
+      70rem 42rem at 12% -8%,
+      color-mix(in oklab, var(--color-accent-500) 22%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      60rem 40rem at 96% 4%,
+      color-mix(in oklab, var(--color-flight-500) 20%, transparent),
+      transparent 62%
+    );
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Mobile app feel: no text selection chrome, no tap highlight */
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Respect users who don't want motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Component utilities
+   --------------------------------------------------------------- */
+
+/* The glass panel used for nearly every surface in the app */
+@utility glass {
+  background: color-mix(in oklab, white 6%, transparent);
+  border: 1px solid color-mix(in oklab, white 12%, transparent);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+@utility glass-strong {
+  background: color-mix(in oklab, white 10%, transparent);
+  border: 1px solid color-mix(in oklab, white 16%, transparent);
+  backdrop-filter: blur(32px) saturate(150%);
+  -webkit-backdrop-filter: blur(32px) saturate(150%);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Safe areas for the Android WebView / notched devices */
+@utility pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+
+@utility pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0.5rem);
+}
+
+/* Hide focus rings for pointer users but keep them for keyboard users */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-accent-400);
+    outline-offset: 2px;
+  }
+}
